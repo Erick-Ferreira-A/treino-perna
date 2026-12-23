@@ -1,0 +1,2940 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0C10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Treino Perna">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C8FF00'/%3E%3Cpath d='M18 20v24M46 20v24M11 26v12M53 26v12M18 32h28' stroke='%230A0C10' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Treino de Perna • 23/12/2026 | Hipertrofia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0C10;
+      --bg-elevated: #12161E;
+      --bg-card: #161B24;
+      --bg-input: #0D1017;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.17);
+      --accent: #C8FF00;
+      --accent-soft: rgba(200, 255, 0, 0.13);
+      --accent-glow: rgba(200, 255, 0, 0.28);
+      --accent-text: #0A0C10;
+      --cyan: #38BDF8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --amber: #FFB020;
+      --amber-soft: rgba(255, 176, 32, 0.14);
+      --danger: #FF4D5E;
+      --danger-soft: rgba(255, 77, 94, 0.14);
+      --success: #22C55E;
+      --success-soft: rgba(34, 197, 94, 0.15);
+      --text: #F4F7FB;
+      --text-secondary: #9CA8BC;
+      --text-muted: #6C7991;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.38);
+      --font-display: 'Barlow Condensed', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(200, 255, 0, 0.08) 0%, transparent 44%),
+        radial-gradient(circle at 0% 25%, rgba(56, 189, 248, 0.05) 0%, transparent 40%),
+        var(--bg);
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: calc(44px + env(safe-area-inset-bottom));
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body.rest-open {
+      padding-bottom: calc(275px + env(safe-area-inset-bottom));
+    }
+
+    button, a, summary, [role="checkbox"] {
+      touch-action: manipulation;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 12, 16, 0.9);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+    }
+
+    .topbar-inner {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent) 0%, #98E600 100%);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .date-pill {
+      background: var(--accent-soft);
+      border: 1px solid rgba(200, 255, 0, 0.3);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn.accent-outline {
+      border-color: rgba(200, 255, 0, 0.38);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-meta strong {
+      color: var(--text);
+    }
+
+    .workout-clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #9EE600 0%, var(--accent) 100%);
+      box-shadow: 0 0 12px var(--accent-glow);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Main Content */
+    .content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Workout Overview Card */
+    .overview-card {
+      background: linear-gradient(155deg, #18202C 0%, #12161E 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .overview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .overview-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(200, 255, 0, 0.32);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .auto-rest-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .auto-rest-chip.active {
+      color: var(--text);
+      border-color: rgba(200, 255, 0, 0.42);
+      background: rgba(200, 255, 0, 0.1);
+    }
+
+    .chip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .auto-rest-chip.active .chip-dot {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-box .stat-val {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.05;
+    }
+
+    .stat-box .stat-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 3px;
+    }
+
+    /* Accordion Details Card */
+    .details-accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .details-summary {
+      list-style: none;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .details-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .details-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .details-chevron {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    details[open] .details-chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .details-body {
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rule-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .rule-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .rule-item strong {
+      color: var(--text);
+    }
+
+    /* Block Title */
+    .block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px 0;
+    }
+
+    .block-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+    }
+
+    .block-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+    }
+
+    /* Warmup Card */
+    .warmup-card {
+      background: linear-gradient(155deg, rgba(255, 176, 32, 0.1) 0%, var(--bg-card) 60%);
+      border: 1px solid rgba(255, 176, 32, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .warmup-card.done {
+      border-color: rgba(34, 197, 94, 0.4);
+      background: linear-gradient(155deg, rgba(34, 197, 94, 0.09) 0%, var(--bg-card) 62%);
+    }
+
+    .warmup-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .step-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .step-badge.amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(255, 176, 32, 0.35);
+    }
+
+    .step-badge.default {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .step-badge.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      box-shadow: 0 4px 14px var(--accent-glow);
+      border: 1px solid var(--accent);
+    }
+
+    .step-badge.done {
+      background: var(--success);
+      color: #052E16;
+      border: 1px solid var(--success);
+    }
+
+    .warmup-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .warmup-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: rgba(10, 12, 16, 0.48);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .warmup-item:active {
+      transform: scale(0.985);
+    }
+
+    .warmup-item.checked {
+      background: rgba(34, 197, 94, 0.11);
+      border-color: rgba(34, 197, 94, 0.36);
+    }
+
+    .warmup-item.checked .warmup-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .warmup-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .warmup-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Exercise Cards */
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .exercise-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exercise-card.is-current {
+      border-color: rgba(200, 255, 0, 0.58);
+      box-shadow: 0 0 0 1px rgba(200, 255, 0, 0.2), 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .exercise-card.is-current::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent) 0%, #7CEB00 100%);
+    }
+
+    .exercise-card.is-done {
+      border-color: rgba(34, 197, 94, 0.4);
+      background: linear-gradient(165deg, rgba(34, 197, 94, 0.09) 0%, var(--bg-card) 48%);
+    }
+
+    .ex-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ex-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ex-heading {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ex-status-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .status-chip {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .status-chip.now {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .status-chip.done {
+      background: var(--success-soft);
+      color: #4ADE80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .status-chip.pending {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+    }
+
+    .muscle-chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--cyan-soft);
+      color: #7DD3FC;
+    }
+
+    .ex-name {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.06;
+      color: var(--text);
+    }
+
+    .ex-variant {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .ex-progress-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .exercise-card.is-done .ex-progress-pill {
+      background: var(--success-soft);
+      color: #4ADE80;
+    }
+
+    .exercise-card.is-current .ex-progress-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Prescription Pills */
+    .ex-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .metric-pill {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .metric-pill .m-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .metric-pill .m-value {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    /* Machine & Exercise Button with Real Thumbnail Preview */
+    .guide-btn {
+      width: 100%;
+      margin-top: 11px;
+      padding: 8px 12px 8px 8px;
+      border-radius: 13px;
+      border: 1px solid rgba(200, 255, 0, 0.35);
+      background: linear-gradient(90deg, rgba(200, 255, 0, 0.14) 0%, rgba(56, 189, 248, 0.1) 100%);
+      color: var(--text);
+      font-family: var(--font-body);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .guide-btn:active {
+      transform: scale(0.985);
+    }
+
+    .guide-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .guide-thumb {
+      width: 52px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #0D1017;
+      flex-shrink: 0;
+    }
+
+    .guide-btn-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .guide-btn-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .guide-btn-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Simple Tactile Sets Checklist (No Weight/Reps Inputs!) */
+    .sets-container {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .set-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 54px;
+      padding: 10px 13px 10px 10px;
+      border-radius: 13px;
+      background: rgba(10, 12, 16, 0.56);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      text-align: left;
+      color: var(--text);
+      font-family: var(--font-body);
+      transition: transform 0.1s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .set-row:active {
+      transform: scale(0.985);
+    }
+
+    .set-row.done {
+      background: rgba(200, 255, 0, 0.1);
+      border-color: rgba(200, 255, 0, 0.42);
+    }
+
+    .set-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .check-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-input);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: transparent;
+      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .check-box.checked {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .check-box.checked-green {
+      background: var(--success);
+      border-color: var(--success);
+      color: #052E16;
+    }
+
+    .set-label {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .set-label strong {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .set-label small {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .set-row.done .set-label strong {
+      color: var(--accent);
+    }
+
+    .set-status-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .set-row.done .set-status-tag {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .ex-tip {
+      margin-top: 11px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--accent);
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .ex-tip strong {
+      color: var(--text);
+    }
+
+    /* Completion Card */
+    .finish-card {
+      display: none;
+      background: linear-gradient(150deg, rgba(200, 255, 0, 0.18) 0%, rgba(34, 197, 94, 0.13) 48%, var(--bg-card) 100%);
+      border: 1px solid rgba(200, 255, 0, 0.58);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(200, 255, 0, 0.14);
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .finish-card.visible {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .finish-trophy {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--accent);
+      color: var(--accent-text);
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px var(--accent-glow);
+    }
+
+    .finish-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      line-height: 1.05;
+    }
+
+    .finish-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 5px;
+    }
+
+    .finish-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 13px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px var(--accent-glow);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ============================================================
+       REDESIGNED VERTICAL REST TIMER PANEL (ZERO OVERLAP, BIG & CLEAR)
+       Order:
+         1. Big Time at Top
+         2. "DESCANSO EM ANDAMENTO"
+         3. Exercise Name
+         4. [-15s] [Pausar] [+15s] [Fechar]
+       ============================================================ */
+    .rest-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%) translateY(110%);
+      width: 100%;
+      max-width: 500px;
+      z-index: 60;
+      background: rgba(16, 20, 28, 0.98);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+      border-top: 2px solid rgba(200, 255, 0, 0.65);
+      border-radius: 26px 26px 0 0;
+      padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+      box-shadow: 0 -18px 48px rgba(0, 0, 0, 0.78), 0 -4px 26px rgba(200, 255, 0, 0.14);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .rest-dock.visible {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .rest-dock.finished {
+      border-top-color: var(--success);
+      box-shadow: 0 -18px 48px rgba(0, 0, 0, 0.78), 0 -4px 32px rgba(34, 197, 94, 0.35);
+    }
+
+    .rest-pill-handle {
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      margin-bottom: 12px;
+    }
+
+    .rest-digits {
+      font-family: var(--font-display);
+      font-size: 68px;
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 28px rgba(200, 255, 0, 0.25);
+    }
+
+    .rest-dock.finished .rest-digits {
+      color: #4ADE80;
+      text-shadow: 0 0 28px rgba(34, 197, 94, 0.38);
+    }
+
+    .rest-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      margin-top: 12px;
+      overflow: hidden;
+    }
+
+    .rest-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #9EE600 0%, var(--accent) 100%);
+      border-radius: 999px;
+      transition: width 0.3s linear;
+    }
+
+    .rest-dock.finished .rest-bar-fill {
+      background: var(--success);
+    }
+
+    .rest-label {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .rest-dock.finished .rest-label {
+      background: var(--success-soft);
+      color: #4ADE80;
+    }
+
+    .rest-ex-name {
+      margin-top: 7px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .rest-next-hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .rest-controls {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .rest-btn {
+      min-height: 46px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.1s ease;
+    }
+
+    .rest-btn:active {
+      transform: scale(0.95);
+    }
+
+    .rest-btn.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 800;
+    }
+
+    .rest-btn.close-rest {
+      background: rgba(255, 77, 94, 0.14);
+      border-color: rgba(255, 77, 94, 0.35);
+      color: #FDA4AF;
+    }
+
+    /* ============================================================
+       BOTTOM SHEET MODAL: PHOTOS + YOUTUBE VIDEO + GUIDE
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 6, 10, 0.82);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 92vh;
+      max-height: 92dvh;
+      background: #131822;
+      border-top: 1px solid var(--border-strong);
+      border-radius: 24px 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-handle-bar {
+      padding: 10px 0 4px;
+      display: flex;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sheet-handle {
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .sheet-header {
+      padding: 6px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .sheet-title {
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: var(--text);
+    }
+
+    .sheet-sub {
+      font-size: 12.5px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sheet-body {
+      padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Real Photo Viewer with Animation & Variant Tabs */
+    .media-block {
+      background: #0B0F16;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .media-block-header {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .media-block-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .variant-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .variant-pill {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .variant-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .photo-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #07090D;
+      overflow: hidden;
+    }
+
+    .photo-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .photo-stage img.active {
+      opacity: 1;
+    }
+
+    .photo-phase-badge {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(10, 12, 16, 0.82);
+      border: 1px solid rgba(200, 255, 0, 0.45);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    .photo-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 7px;
+      padding: 10px;
+      background: #0F141E;
+      border-top: 1px solid var(--border);
+    }
+
+    .photo-ctrl-btn {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .photo-ctrl-btn.active {
+      background: var(--accent-soft);
+      border-color: rgba(200, 255, 0, 0.5);
+      color: var(--accent);
+    }
+
+    /* Embedded YouTube Execution Video */
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-footer {
+      padding: 10px 12px;
+      background: #0F141E;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .video-credit {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      min-width: 0;
+    }
+
+    .video-credit strong {
+      color: var(--text);
+    }
+
+    .yt-open-link {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #FDA4AF;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255, 77, 94, 0.14);
+      border: 1px solid rgba(255, 77, 94, 0.35);
+      flex-shrink: 0;
+    }
+
+    /* Info Boxes inside Modal */
+    .info-box {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .info-box-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-box p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .info-box strong {
+      color: var(--text);
+    }
+
+    .machine-aliases {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .alias-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .steps-ol {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .steps-ol li {
+      display: flex;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      align-items: flex-start;
+    }
+
+    .steps-ol .num {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .warn-box {
+      background: var(--danger-soft);
+      border: 1px solid rgba(255, 77, 94, 0.28);
+      border-radius: 14px;
+      padding: 12px 13px;
+    }
+
+    .warn-box .info-box-title {
+      color: #FF7A87;
+    }
+
+    .warn-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .warn-box li {
+      font-size: 12.5px;
+      color: #FFD6DA;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .warn-box li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: #FF7A87;
+      font-weight: 900;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(74px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #1C2330;
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 10px 8px 6px;
+    }
+
+    @media (min-width: 540px) {
+      .modal-sheet {
+        border-radius: 24px;
+        margin-bottom: 18px;
+        border: 1px solid var(--border-strong);
+      }
+      .modal-backdrop {
+        align-items: center;
+      }
+      .rest-dock {
+        bottom: 14px;
+        border: 2px solid rgba(200, 255, 0, 0.65);
+        border-radius: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-kicker">
+              <span class="date-pill">23/12/2026</span>
+              <span>Hipertrofia</span>
+            </div>
+            <h1 class="brand-title">Treino de Perna</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn accent-outline" id="openTimerManualBtn" title="Abrir cronômetro de descanso">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg>
+            <span>Timer</span>
+          </button>
+          <button type="button" class="icon-btn" id="resetBtn" title="Reiniciar treino" aria-label="Reiniciar treino">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>Progresso: <strong id="progressText">0 / 20 séries (0%)</strong></span>
+          <span class="workout-clock" title="Tempo total do treino">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span id="clockDisplay">00:00</span>
+          </span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <div class="content">
+
+      <!-- Clean Fixed Workout Overview -->
+      <section class="overview-card" aria-label="Resumo do treino">
+        <div class="overview-top">
+          <span class="overview-badge">Padrão Intermediário • Hipertrofia</span>
+          <button type="button" class="auto-rest-chip active" id="toggleAutoTimerBtn" aria-pressed="true">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span>Auto-descanso</span>
+          </button>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div class="stat-val">6</div>
+            <div class="stat-lbl">Exercícios</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">20</div>
+            <div class="stat-lbl">Séries válidas</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">~60 min</div>
+            <div class="stat-lbl">Duração</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workout Details & Rules Accordion -->
+      <details class="details-accordion">
+        <summary class="details-summary">
+          <span class="details-summary-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            Detalhes e Regras do Treino
+          </span>
+          <svg class="details-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="details-body">
+          <div class="rule-item">
+            <span class="rule-dot">1</span>
+            <div><strong>Faixa de 10 a 15 reps:</strong> Cada um coloca a carga que consegue fazer com boa técnica dentro da faixa indicada — iniciante usa menos peso deixando ~2 reps na reserva; intermediário chega bem perto da falha (RIR 0–2).</div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-dot">2</span>
+            <div><strong>Ordem Alternada:</strong> Alterna anterior (quadríceps) e posterior (isquiotibiais/glúteo) para poupar a lombar e manter o rendimento alto até o fim.</div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-dot">3</span>
+            <div><strong>Execução Limpa:</strong> Desça controlado (2–3 segundos), mantenha boa amplitude sem arredondar a lombar e faça <strong>1s de pausa embaixo na panturrilha</strong> (sem quicar).</div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-dot">4</span>
+            <div><strong>Descanso Automático:</strong> Marcou a série no checkbox → o cronômetro abre na hora com o tempo exato do exercício e avisa quando acabar.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Block 00: Warmup -->
+      <div class="block-header">
+        <h2 class="block-title">00 • Aquecimento</h2>
+        <span class="block-badge">5 a 8 min</span>
+      </div>
+
+      <section class="warmup-card" id="warmupCard" aria-label="Aquecimento obrigatório">
+        <div class="warmup-header">
+          <div class="step-badge amber" id="warmupBadge">00</div>
+          <div>
+            <div style="font-weight: 800; font-size: 14.5px; color: var(--text);">Preparação Articular + Séries Leves</div>
+            <div style="font-size: 12px; color: var(--text-secondary);">Faça antes de começar a contar as 20 séries</div>
+          </div>
+        </div>
+        <div class="warmup-list" id="warmupList"></div>
+      </section>
+
+      <!-- Main Workout Sequence -->
+      <div class="block-header">
+        <h2 class="block-title">Sequência do Treino</h2>
+        <span class="block-badge" id="sequenceBadge">0 de 6 concluídos</span>
+      </div>
+
+      <section class="exercise-list" id="exerciseList" aria-label="Lista de exercícios em sequência"></section>
+
+      <!-- Completion Celebration Card -->
+      <section class="finish-card" id="finishCard" aria-live="polite">
+        <div class="finish-trophy" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        </div>
+        <h2 class="finish-title">Treino Concluído!</h2>
+        <p class="finish-sub">Treino de Perna • 23/12/2026 finalizado na sequência certa.</p>
+        <div class="finish-stats">
+          <div class="stat-box">
+            <div class="stat-val">20</div>
+            <div class="stat-lbl">Séries</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="finishTime">00:00</div>
+            <div class="stat-lbl">Duração</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">6/6</div>
+            <div class="stat-lbl">Exercícios</div>
+          </div>
+        </div>
+        <button type="button" class="copy-btn" id="copySummaryBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          Copiar resumo do treino (WhatsApp)
+        </button>
+      </section>
+
+      <p class="footer-note">
+        Progresso salvo automaticamente no navegador • Android &amp; iPhone • 23/12/2026
+      </p>
+    </div>
+  </main>
+
+  <!-- Vertical Rest Timer Panel (Zero Overlap!) -->
+  <aside class="rest-dock" id="restDock" aria-live="polite" aria-label="Cronômetro de descanso">
+    <div class="rest-pill-handle" aria-hidden="true"></div>
+    <div class="rest-digits" id="restDigits">02:00</div>
+    <div class="rest-bar-track">
+      <div class="rest-bar-fill" id="restBarFill"></div>
+    </div>
+    <div class="rest-label" id="restStatusLabel">Descanso em andamento</div>
+    <div class="rest-ex-name" id="restExName">01 • Agachamento</div>
+    <div class="rest-next-hint" id="restNextHint">Prepare-se para a próxima série</div>
+    <div class="rest-controls">
+      <button type="button" class="rest-btn" id="restMinusBtn">-15s</button>
+      <button type="button" class="rest-btn primary" id="restToggleBtn">⏸ Pausar</button>
+      <button type="button" class="rest-btn" id="restPlusBtn">+15s</button>
+      <button type="button" class="rest-btn close-rest" id="restCloseBtn">✕ Fechar</button>
+    </div>
+  </aside>
+
+  <!-- Bottom Sheet Modal: Real Photos + Embedded YouTube Video + Guide -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="sheet-handle-bar"><div class="sheet-handle"></div></div>
+      <div class="sheet-header">
+        <div>
+          <h3 class="sheet-title" id="modalTitle">Exercício</h3>
+          <div class="sheet-sub" id="modalSub">Máquina &amp; Execução</div>
+        </div>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Fechar guia">✕</button>
+      </div>
+      <div class="sheet-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'treino_perna_2026_12_23_v2';
+
+      const WARMUP_STEPS = [
+        {
+          title: 'Mobilidade de tornozelo e quadril (3 min)',
+          sub: 'Agachamento sem peso + mobilidade de tornozelo e balanço de pernas'
+        },
+        {
+          title: '2–3 séries progressivas no Agachamento',
+          sub: 'Peso leve × 12 → ~50% da carga × 8 → ~75% × 4 (sem fadigar)'
+        }
+      ];
+
+      /* 6 Core Exercises — Fixed Intermediate Pattern (20 valid sets, 10–15 reps) */
+      const EXERCISES = [
+        {
+          id: 'ex1_agachamento',
+          order: '01',
+          name: 'Agachamento',
+          muscle: 'Quadríceps + Glúteos',
+          variant: 'Hack Machine, Smith Machine ou Barra Livre',
+          setsCount: 4,
+          reps: '10–12 reps',
+          rir: 'RIR 1–2',
+          restLabel: '2m30',
+          restSeconds: 150,
+          thumb: 'assets/exercises/agachamento-hack-0.jpg',
+          tip: 'Controle a descida (2–3s) e empurre o chão com o pé inteiro mantendo os joelhos alinhados aos pés.',
+          guide: {
+            subtitle: 'Padrão dominante de joelho • Composto principal',
+            photoSets: [
+              {
+                label: 'Hack Machine',
+                frames: [
+                  { src: 'assets/exercises/agachamento-hack-0.jpg', caption: '1/2 • Posição inicial (Hack)' },
+                  { src: 'assets/exercises/agachamento-hack-1.jpg', caption: '2/2 • Descida controlada (Hack)' }
+                ]
+              },
+              {
+                label: 'Smith',
+                frames: [
+                  { src: 'assets/exercises/agachamento-smith-1.jpg', caption: '1/2 • Posição inicial (Smith)' },
+                  { src: 'assets/exercises/agachamento-smith-0.jpg', caption: '2/2 • Descida controlada (Smith)' }
+                ]
+              },
+              {
+                label: 'Livre',
+                frames: [
+                  { src: 'assets/exercises/agachamento-livre-0.jpg', caption: '1/2 • Posição inicial (Livre)' },
+                  { src: 'assets/exercises/agachamento-livre-1.jpg', caption: '2/2 • Descida controlada (Livre)' }
+                ]
+              }
+            ],
+            youtubeId: 'uDBQtlCLQ0Y',
+            youtubeTitle: 'Agachamento no Smith — Passo a passo completo (Tay Training)',
+            machineDesc: 'Você pode escolher a opção mais prática e livre na academia: <strong>Hack Machine</strong> (encosto inclinado para costas e apoio nos ombros), <strong>Smith Machine</strong> (barra guiada em trilhos verticais com travas laterais) ou <strong>Gaiola de Agachamento Livre</strong>.',
+            aliases: ['Hack Squat / Hack 45°', 'Smith Machine', 'Agachamento Livre'],
+            steps: [
+              'Posicione os pés na largura dos ombros, pontas levemente apontadas para fora (10°–20°).',
+              'Ative o abdômen, destrave a máquina/barra e mantenha o peito firme.',
+              'Desça controlado (2–3 segundos) levando o quadril para baixo até a coxa ficar paralela ao chão (sem arredondar a lombar).',
+              'Suba empurrando com o pé inteiro firme na plataforma/chão, sem deixar os joelhos fecharem para dentro.'
+            ],
+            warnings: [
+              'Não tire os calcanhares do chão/plataforma durante a descida.',
+              'Ajuste sempre as travas de segurança antes de começar.'
+            ],
+            alternatives: 'Se Hack, Smith e Gaiola estiverem ocupados: Agachamento Goblet segurando um halter pesado na frente do peito.'
+          }
+        },
+        {
+          id: 'ex2_flexora',
+          order: '02',
+          name: 'Cadeira Flexora',
+          muscle: 'Posteriores de Coxa',
+          variant: 'Cadeira Flexora (ou Mesa Flexora)',
+          setsCount: 3,
+          reps: '10–12 reps',
+          rir: 'RIR 0–1',
+          restLabel: '1m45',
+          restSeconds: 105,
+          thumb: 'assets/exercises/cadeira-flexora-0.jpg',
+          tip: 'Trave bem a almofada sobre as coxas para o quadril não levantar do banco ao puxar.',
+          guide: {
+            subtitle: 'Isolador de posteriores • Flexão de joelho',
+            photoSets: [
+              {
+                label: 'Cadeira Flexora',
+                frames: [
+                  { src: 'assets/exercises/cadeira-flexora-0.jpg', caption: '1/2 • Início (pernas estendidas)' },
+                  { src: 'assets/exercises/cadeira-flexora-1.jpg', caption: '2/2 • Puxada completa p/ trás' }
+                ]
+              }
+            ],
+            youtubeId: 'Zss6E3VU6X0',
+            youtubeTitle: 'Como fazer Cadeira Flexora (Leandro Twin)',
+            machineDesc: 'Máquina onde você <strong>senta com as costas apoiadas</strong>, abaixa uma trava acolchoada firme sobre as coxas e apoia o rolo inferior <strong>atrás dos calcanhares</strong> para puxar para baixo e para trás. Alternativa: <strong>Mesa Flexora</strong> (deitado de bruços).',
+            aliases: ['Cadeira Flexora', 'Seated Leg Curl', 'Flexora Sentada', 'Mesa Flexora'],
+            steps: [
+              'Ajuste o encosto para que o eixo giratório da máquina fique exatamente alinhado ao seu joelho.',
+              'Posicione o rolo atrás do tornozelo (acima do calcanhar) e trave firme a almofada sobre as coxas.',
+              'Puxe o peso para baixo/trás com força, segurando 0,5 segundo no final da contração.',
+              'Volte devagar (2–3 segundos) até alongar quase totalmente as pernas, sem deixar as placas baterem.'
+            ],
+            warnings: [
+              'Não tire o bumbum do banco nem dê trancos com o tronco para puxar carga excessiva.',
+              'Evite deixar o rolo escorregar para o meio da panturrilha — ajuste o comprimento do braço.'
+            ],
+            alternatives: 'Mesa Flexora (deitado) ou Flexora em Pé unilateral.'
+          }
+        },
+        {
+          id: 'ex3_legpress',
+          order: '03',
+          name: 'Leg Press 45°',
+          muscle: 'Quadríceps + Glúteos',
+          variant: 'Leg Press 45° (ou Leg Press Horizontal)',
+          setsCount: 3,
+          reps: '10–12 reps',
+          rir: 'RIR 1–2',
+          restLabel: '2m00',
+          restSeconds: 120,
+          thumb: 'assets/exercises/leg-press-45-0.jpg',
+          tip: 'Mantenha lombar e quadril 100% colados no banco; pare a descida antes do bumbum levantar.',
+          guide: {
+            subtitle: 'Composto de alto volume • Estável e seguro',
+            photoSets: [
+              {
+                label: 'Leg Press 45°',
+                frames: [
+                  { src: 'assets/exercises/leg-press-45-0.jpg', caption: '1/2 • Topo (joelho sem travar)' },
+                  { src: 'assets/exercises/leg-press-45-1.jpg', caption: '2/2 • Descida (lombar colada)' }
+                ]
+              }
+            ],
+            youtubeId: 'nY8UsiAqwds',
+            youtubeTitle: 'Como fazer Leg Press 45° (Leandro Twin)',
+            machineDesc: 'Aparelho com <strong>banco inclinado e plataforma inclinada a 45°</strong> onde você apoia os pés e empurra o carrinho com anilhas para cima. Possui duas <strong>alavancas de trava</strong> nas laterais do assento.',
+            aliases: ['Leg Press 45°', 'Prensa de Pernas', 'Leg Press Horizontal'],
+            steps: [
+              'Sente encostando totalmente costas e glúteos; posicione os pés na largura dos ombros no meio/baixo da plataforma.',
+              'Empurre levemente para destravar as alavancas laterais e segure firme nos pegadores ao lado do banco.',
+              'Desça controlado (2–3s) levando os joelhos em direção ao tronco até o máximo em que sua lombar fique colada no banco.',
+              'Empurre forte de volta sem travar (hiperestender) os joelhos no topo.'
+            ],
+            warnings: [
+              'NUNCA estique e trave totalmente os joelhos no topo do movimento.',
+              'Encaixe bem as duas travas laterais antes de soltar as pernas ao fim da série.'
+            ],
+            alternatives: 'Leg Press Horizontal (de placas), Agachamento Búlgaro ou Afundo com halteres.'
+          }
+        },
+        {
+          id: 'ex4_stiff',
+          order: '04',
+          name: 'Stiff / Terra Romeno',
+          muscle: 'Posteriores + Glúteos',
+          variant: 'Com Halteres ou Barra Livre (RDL)',
+          setsCount: 3,
+          reps: '10–12 reps',
+          rir: 'RIR 1–2',
+          restLabel: '2m30',
+          restSeconds: 150,
+          thumb: 'assets/exercises/stiff-halteres-1.jpg',
+          tip: 'Empurre o quadril para trás mantendo a coluna reta — o peso desliza rente às coxas e canelas.',
+          guide: {
+            subtitle: 'Extensão de quadril (Hip Hinge) • Peso livre',
+            photoSets: [
+              {
+                label: 'Com Halteres',
+                frames: [
+                  { src: 'assets/exercises/stiff-halteres-0.jpg', caption: '1/2 • Em pé (postura firme)' },
+                  { src: 'assets/exercises/stiff-halteres-1.jpg', caption: '2/2 • Quadril p/ trás (coluna reta)' }
+                ]
+              },
+              {
+                label: 'Com Barra',
+                frames: [
+                  { src: 'assets/exercises/stiff-barra-1.jpg', caption: '1/2 • Em pé (barra rente às coxas)' },
+                  { src: 'assets/exercises/stiff-barra-0.jpg', caption: '2/2 • Descida (joelhos semi-flex)' }
+                ]
+              }
+            ],
+            youtubeId: 'u1E3_u2gJYE',
+            youtubeTitle: 'Como fazer Stiff corretamente (Leandro Twin)',
+            machineDesc: 'Feito fora de máquina (peso livre), usando <strong>um par de halteres</strong> (mais fácil de aprender e ajustar) ou uma <strong>barra reta com anilhas</strong>. Também pode ser feito no <strong>Smith Machine</strong>.',
+            aliases: ['Stiff com Halteres', 'Stiff com Barra', 'Terra Romeno (RDL)'],
+            steps: [
+              'Fique em pé com os pés na largura do quadril, segurando halteres ou barra na frente das coxas, peito aberto e ombros firmes.',
+              'Destrave levemente os joelhos (pequena flexão que se mantém igual o tempo todo).',
+              'Empurre o quadril para trás inclinando o tronco com a coluna totalmente neutra, deslizando o peso rente às pernas.',
+              'Ao sentir o alongamento máximo nos posteriores (abaixo do joelho / meio da canela), empurre o quadril para frente contraindo glúteos para voltar em pé.'
+            ],
+            warnings: [
+              'Não arredonde a coluna tentando encostar o peso no chão — pare quando o quadril não for mais para trás.',
+              'Não afaste os halteres/barra das pernas para não sobrecarregar a lombar.'
+            ],
+            alternatives: 'Stiff no Smith Machine ou Banco Romano (extensão de quadril).'
+          }
+        },
+        {
+          id: 'ex5_extensora',
+          order: '05',
+          name: 'Cadeira Extensora',
+          muscle: 'Quadríceps (Reto Femoral)',
+          variant: 'Cadeira Extensora bilateral',
+          setsCount: 3,
+          reps: '12–15 reps',
+          rir: 'RIR 0–1',
+          restLabel: '1m30',
+          restSeconds: 90,
+          thumb: 'assets/exercises/cadeira-extensora-1.jpg',
+          tip: 'Segure firme nas alças laterais para colar o quadril no banco e segure 1 segundo no topo.',
+          guide: {
+            subtitle: 'Isolador do reto femoral • Seguro para chegar perto da falha',
+            photoSets: [
+              {
+                label: 'Cadeira Extensora',
+                frames: [
+                  { src: 'assets/exercises/cadeira-extensora-0.jpg', caption: '1/2 • Início (joelhos a 90°)' },
+                  { src: 'assets/exercises/cadeira-extensora-1.jpg', caption: '2/2 • Extensão total (segura 1s)' }
+                ]
+              }
+            ],
+            youtubeId: 'el3oHblB5DM',
+            youtubeTitle: 'Como fazer Cadeira Extensora (Leandro Twin)',
+            machineDesc: 'Máquina de placas onde você <strong>senta com as costas apoiadas</strong>, dobra os joelhos a 90° e apoia o rolo acolchoado <strong>na frente dos tornozelos</strong> para estender as pernas para frente e para cima.',
+            aliases: ['Cadeira Extensora', 'Leg Extension', 'Extensora'],
+            steps: [
+              'Regule o encosto para a dobra atrás do joelho encostar na borda do banco e alinhar com o eixo da máquina.',
+              'Ajuste o rolo na parte baixa da canela / frente do tornozelo (acima do peito do pé).',
+              'Segure firme nas alças laterais, estenda as pernas até o topo com controle e aperte o quadríceps por 1 segundo.',
+              'Desça devagar (2–3 segundos) sem deixar as placas baterem.'
+            ],
+            warnings: [
+              'Evite chutar o peso no embalo — subir controlado dá muito mais resultado e protege o joelho.',
+              'Não tire o quadril do assento durante a subida.'
+            ],
+            alternatives: 'Cadeira Extensora unilateral (uma perna por vez).'
+          }
+        },
+        {
+          id: 'ex6_panturrilha',
+          order: '06',
+          name: 'Panturrilha em Pé',
+          muscle: 'Panturrilha (Gastrocnêmio)',
+          variant: 'Máquina em Pé, no Smith ou no Leg Press',
+          setsCount: 4,
+          reps: '12–15 reps',
+          rir: 'RIR 0–1',
+          restLabel: '1m15',
+          restSeconds: 75,
+          thumb: 'assets/exercises/panturrilha-em-pe-1.jpg',
+          tip: 'Pausa de 1 segundo no ponto mais alongado embaixo — nunca "quique" usando o tendão.',
+          guide: {
+            subtitle: 'Joelho estendido = máxima hipertrofia da panturrilha',
+            photoSets: [
+              {
+                label: 'Máquina em Pé',
+                frames: [
+                  { src: 'assets/exercises/panturrilha-em-pe-0.jpg', caption: '1/2 • Alongado embaixo (pausa 1s)' },
+                  { src: 'assets/exercises/panturrilha-em-pe-1.jpg', caption: '2/2 • Ponta dos pés no topo' }
+                ]
+              }
+            ],
+            youtubeId: 'tPiLhI7TkLE',
+            youtubeTitle: 'Como fazer Panturrilha em Pé na Máquina (Lukas Rodrigues)',
+            machineDesc: 'Máquina vertical com <strong>dois apoios acolchoados nos ombros</strong> e um <strong>degrau fixo</strong> embaixo para apoiar apenas a ponta dos pés. Se a academia não tiver, faça <strong>no Leg Press 45°</strong> (ponta dos pés na borda inferior, joelhos quase estendidos) ou no <strong>Smith com step</strong>.',
+            aliases: ['Panturrilha em Pé', 'Standing Calf Raise', 'Gêmeos em Pé', 'Panturrilha no Leg Press'],
+            steps: [
+              'Apoie somente a parte da frente dos pés (metatarsos) na borda do degrau, deixando os calcanhares livres.',
+              'Mantenha os joelhos quase totalmente estendidos (sem dobrar durante a repetição) e tronco reto.',
+              'Desça os calcanhares ao máximo até sentir alongar bem a panturrilha e PAUSE 1 segundo parado embaixo.',
+              'Suba o mais alto possível na ponta dos pés, segure 0,5 segundo no topo e desça controlado.'
+            ],
+            warnings: [
+              'Evite fazer rápido "quicando" — isso usa o tendão de Aquiles e tira o trabalho do músculo.',
+              'Não flexione os joelhos para ajudar a empurrar o peso.'
+            ],
+            alternatives: 'Panturrilha no Leg Press 45°, no Smith sobre um step ou unilateral no degrau com halter.'
+          }
+        }
+      ];
+
+      /* State */
+      function getDefaultState() {
+        return {
+          autoTimer: true,
+          warmup: [false, false],
+          sets: {},
+          startedAt: null,
+          finishedAt: null
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          return Object.assign(getDefaultState(), JSON.parse(raw));
+        } catch (e) {
+          return getDefaultState();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function ensureExerciseSets(ex) {
+        if (!Array.isArray(state.sets[ex.id])) {
+          state.sets[ex.id] = [];
+        }
+        while (state.sets[ex.id].length < ex.setsCount) {
+          state.sets[ex.id].push(false);
+        }
+        return state.sets[ex.id];
+      }
+
+      /* Audio (Android + iPhone Web Audio Unlock) & Haptics */
+      let audioCtx = null;
+      function unlockAudio() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (e) {}
+      }
+
+      function playFinishBeep() {
+        try {
+          unlockAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          [880, 880, 1174.66].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.18);
+            gain.gain.setValueAtTime(0.001, now + i * 0.18);
+            gain.gain.exponentialRampToValueAtTime(0.24, now + i * 0.18 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.18 + 0.14);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.18);
+            osc.stop(now + i * 0.18 + 0.15);
+          });
+        } catch (e) {}
+      }
+
+      function haptic(pattern) {
+        try {
+          if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+            navigator.vibrate(pattern);
+          }
+        } catch (e) {}
+      }
+
+      /* Toast */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+      }
+
+      function formatMMSS(totalSec) {
+        const s = Math.max(0, Math.floor(totalSec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      /* Workout Elapsed Clock */
+      function updateWorkoutClock() {
+        const display = document.getElementById('clockDisplay');
+        if (!state.startedAt) {
+          display.textContent = '00:00';
+          return;
+        }
+        const end = state.finishedAt || Date.now();
+        const elapsed = Math.max(0, Math.floor((end - state.startedAt) / 1000));
+        display.textContent = formatMMSS(elapsed);
+      }
+      setInterval(updateWorkoutClock, 1000);
+
+      /* Rest Timer Engine (Drift-Proof using Date.now() — works reliably even if iPhone/Android locks!) */
+      const restTimer = {
+        total: 120,
+        remaining: 120,
+        endAt: null,
+        running: false,
+        intervalId: null,
+        exerciseName: '01 • Agachamento',
+        nextHint: 'Prepare-se para a próxima série'
+      };
+
+      const restDock = document.getElementById('restDock');
+      const restDigits = document.getElementById('restDigits');
+      const restStatusLabel = document.getElementById('restStatusLabel');
+      const restExName = document.getElementById('restExName');
+      const restNextHint = document.getElementById('restNextHint');
+      const restToggleBtn = document.getElementById('restToggleBtn');
+      const restBarFill = document.getElementById('restBarFill');
+
+      function renderRestDock() {
+        restDigits.textContent = formatMMSS(restTimer.remaining);
+        restExName.textContent = restTimer.exerciseName;
+        restNextHint.textContent = restTimer.nextHint;
+        const pct = restTimer.total > 0 ? Math.max(0, Math.min(100, (restTimer.remaining / restTimer.total) * 100)) : 0;
+        restBarFill.style.width = pct + '%';
+
+        if (restTimer.remaining <= 0) {
+          restDock.classList.add('finished');
+          restStatusLabel.textContent = 'Descanso concluído!';
+          restToggleBtn.textContent = '↻ Repetir';
+        } else {
+          restDock.classList.remove('finished');
+          restStatusLabel.textContent = restTimer.running ? 'Descanso em andamento' : 'Descanso pausado';
+          restToggleBtn.textContent = restTimer.running ? '⏸ Pausar' : '▶ Voltar';
+        }
+      }
+
+      function tickRest() {
+        if (!restTimer.running || !restTimer.endAt) return;
+        const left = Math.ceil((restTimer.endAt - Date.now()) / 1000);
+        if (left <= 0) {
+          restTimer.remaining = 0;
+          restTimer.running = false;
+          restTimer.endAt = null;
+          clearInterval(restTimer.intervalId);
+          playFinishBeep();
+          haptic([140, 70, 140, 70, 240]);
+          showToast('Descanso finalizado! Hora da próxima série');
+        } else {
+          restTimer.remaining = left;
+        }
+        renderRestDock();
+      }
+
+      function startRestTimer(seconds, exLabel, nextHintText) {
+        clearInterval(restTimer.intervalId);
+        restTimer.total = seconds;
+        restTimer.remaining = seconds;
+        restTimer.endAt = Date.now() + seconds * 1000;
+        restTimer.exerciseName = exLabel || 'Descanso';
+        restTimer.nextHint = nextHintText || 'Prepare-se para a próxima série';
+        restTimer.running = true;
+        restDock.classList.add('visible');
+        document.body.classList.add('rest-open');
+        renderRestDock();
+        restTimer.intervalId = setInterval(tickRest, 250);
+      }
+
+      function pauseOrResumeRest() {
+        unlockAudio();
+        if (restTimer.remaining <= 0) {
+          startRestTimer(restTimer.total, restTimer.exerciseName, restTimer.nextHint);
+          return;
+        }
+        if (restTimer.running) {
+          restTimer.running = false;
+          restTimer.endAt = null;
+          clearInterval(restTimer.intervalId);
+        } else {
+          restTimer.running = true;
+          restTimer.endAt = Date.now() + restTimer.remaining * 1000;
+          clearInterval(restTimer.intervalId);
+          restTimer.intervalId = setInterval(tickRest, 250);
+        }
+        renderRestDock();
+      }
+
+      function adjustRest(delta) {
+        unlockAudio();
+        const nextSec = Math.max(0, restTimer.remaining + delta);
+        restTimer.remaining = nextSec;
+        if (nextSec > restTimer.total) restTimer.total = nextSec;
+        if (nextSec > 0 && restTimer.running) {
+          restTimer.endAt = Date.now() + nextSec * 1000;
+        } else if (nextSec > 0 && !restTimer.running && restDock.classList.contains('finished')) {
+          startRestTimer(nextSec, restTimer.exerciseName, restTimer.nextHint);
+          return;
+        } else if (nextSec === 0) {
+          restTimer.running = false;
+          restTimer.endAt = null;
+          clearInterval(restTimer.intervalId);
+        }
+        renderRestDock();
+      }
+
+      function closeRestDock() {
+        clearInterval(restTimer.intervalId);
+        restTimer.running = false;
+        restTimer.endAt = null;
+        restDock.classList.remove('visible', 'finished');
+        document.body.classList.remove('rest-open');
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && restTimer.running) tickRest();
+      });
+
+      document.getElementById('restMinusBtn').addEventListener('click', () => adjustRest(-15));
+      document.getElementById('restPlusBtn').addEventListener('click', () => adjustRest(15));
+      document.getElementById('restToggleBtn').addEventListener('click', pauseOrResumeRest);
+      document.getElementById('restCloseBtn').addEventListener('click', closeRestDock);
+
+      document.getElementById('openTimerManualBtn').addEventListener('click', () => {
+        unlockAudio();
+        const cur = EXERCISES.find(ex => !isExerciseComplete(ex)) || EXERCISES[0];
+        const done = getExerciseDoneCount(cur);
+        const hint = done < cur.setsCount
+          ? `Próxima: Série ${done + 1} de ${cur.setsCount} (${cur.reps})`
+          : 'Descanso entre exercícios';
+        startRestTimer(cur.restSeconds, `${cur.order} • ${cur.name}`, hint);
+      });
+
+      /* Progress Helpers */
+      function getExerciseDoneCount(ex) {
+        const arr = ensureExerciseSets(ex);
+        let done = 0;
+        for (let i = 0; i < ex.setsCount; i++) {
+          if (arr[i]) done++;
+        }
+        return done;
+      }
+
+      function isExerciseComplete(ex) {
+        return getExerciseDoneCount(ex) === ex.setsCount;
+      }
+
+      function updateProgressUI() {
+        let totalSets = 0;
+        let doneSets = 0;
+        let doneExercises = 0;
+
+        EXERCISES.forEach(ex => {
+          const done = getExerciseDoneCount(ex);
+          totalSets += ex.setsCount;
+          doneSets += done;
+          if (done === ex.setsCount) doneExercises++;
+        });
+
+        const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
+        document.getElementById('progressText').textContent = `${doneSets} / ${totalSets} séries (${pct}%)`;
+        document.getElementById('progressFill').style.width = `${pct}%`;
+        document.getElementById('sequenceBadge').textContent = `${doneExercises} de ${EXERCISES.length} concluídos`;
+
+        let foundCurrent = false;
+        EXERCISES.forEach(ex => {
+          const card = document.getElementById(`card-${ex.id}`);
+          if (!card) return;
+          const done = getExerciseDoneCount(ex);
+          const complete = done === ex.setsCount;
+
+          let isCurrent = false;
+          if (!complete && !foundCurrent) {
+            isCurrent = true;
+            foundCurrent = true;
+          }
+
+          card.classList.toggle('is-done', complete);
+          card.classList.toggle('is-current', isCurrent);
+
+          const badge = card.querySelector('.step-badge');
+          const statusChip = card.querySelector('.status-chip');
+          const progressPill = card.querySelector('.ex-progress-pill');
+
+          badge.className = 'step-badge ' + (complete ? 'done' : isCurrent ? 'active' : 'default');
+          badge.textContent = complete ? '✓' : ex.order;
+
+          if (complete) {
+            statusChip.className = 'status-chip done';
+            statusChip.textContent = 'Concluído ✓';
+          } else if (isCurrent) {
+            statusChip.className = 'status-chip now';
+            statusChip.textContent = 'Agora na sequência';
+          } else {
+            statusChip.className = 'status-chip pending';
+            statusChip.textContent = 'Próximo';
+          }
+
+          progressPill.textContent = `${done}/${ex.setsCount}`;
+        });
+
+        const finishCard = document.getElementById('finishCard');
+        const allDone = totalSets > 0 && doneSets === totalSets;
+        if (allDone) {
+          if (!state.finishedAt) {
+            state.finishedAt = Date.now();
+            saveState();
+            closeRestDock();
+            haptic([100, 50, 100, 50, 220]);
+            showToast('Treino de perna concluído!');
+          }
+          finishCard.classList.add('visible');
+          const elapsed = state.startedAt ? Math.floor((state.finishedAt - state.startedAt) / 1000) : 0;
+          document.getElementById('finishTime').textContent = formatMMSS(elapsed);
+        } else {
+          if (state.finishedAt) {
+            state.finishedAt = null;
+            saveState();
+          }
+          finishCard.classList.remove('visible');
+        }
+        updateWorkoutClock();
+      }
+
+      /* Render Warmup */
+      function renderWarmup() {
+        const list = document.getElementById('warmupList');
+        const card = document.getElementById('warmupCard');
+        const badge = document.getElementById('warmupBadge');
+        list.innerHTML = '';
+
+        const allWarmupDone = WARMUP_STEPS.every((_, i) => state.warmup[i]);
+        card.classList.toggle('done', allWarmupDone);
+        badge.className = 'step-badge ' + (allWarmupDone ? 'done' : 'amber');
+        badge.textContent = allWarmupDone ? '✓' : '00';
+
+        WARMUP_STEPS.forEach((step, idx) => {
+          const checked = Boolean(state.warmup[idx]);
+          const row = document.createElement('div');
+          row.className = 'warmup-item' + (checked ? ' checked' : '');
+          row.setAttribute('role', 'checkbox');
+          row.setAttribute('aria-checked', String(checked));
+          row.tabIndex = 0;
+
+          row.innerHTML = `
+            <div class="check-box ${checked ? 'checked-green' : ''}" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <div>
+              <span class="warmup-text">${step.title}</span>
+              <span class="warmup-sub">${step.sub}</span>
+            </div>
+          `;
+
+          const toggle = () => {
+            unlockAudio();
+            haptic(20);
+            if (!state.startedAt) state.startedAt = Date.now();
+            state.warmup[idx] = !state.warmup[idx];
+            saveState();
+            renderWarmup();
+            updateWorkoutClock();
+          };
+
+          row.addEventListener('click', toggle);
+          row.addEventListener('keydown', e => {
+            if (e.key === ' ' || e.key === 'Enter') {
+              e.preventDefault();
+              toggle();
+            }
+          });
+
+          list.appendChild(row);
+        });
+      }
+
+      /* Render Exercises */
+      function renderExercises() {
+        const container = document.getElementById('exerciseList');
+        container.innerHTML = '';
+
+        EXERCISES.forEach(ex => {
+          const arr = ensureExerciseSets(ex);
+          const card = document.createElement('article');
+          card.className = 'exercise-card';
+          card.id = `card-${ex.id}`;
+
+          let setsHTML = '';
+          for (let i = 0; i < ex.setsCount; i++) {
+            const done = Boolean(arr[i]);
+            setsHTML += `
+              <button type="button" class="set-row ${done ? 'done' : ''}" data-action="toggle-set" data-ex="${ex.id}" data-idx="${i}" aria-pressed="${done}">
+                <span class="set-row-left">
+                  <span class="check-box ${done ? 'checked' : ''}" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span class="set-label">
+                    <strong>Série ${i + 1}</strong>
+                    <small>Meta: ${ex.reps}</small>
+                  </span>
+                </span>
+                <span class="set-status-tag">${done ? 'Feita ✓' : 'Marcar'}</span>
+              </button>
+            `;
+          }
+
+          card.innerHTML = `
+            <div class="ex-top">
+              <div class="ex-title-wrap">
+                <div class="step-badge default">${ex.order}</div>
+                <div class="ex-heading">
+                  <div class="ex-status-row">
+                    <span class="status-chip pending">Próximo</span>
+                    <span class="muscle-chip">${ex.muscle}</span>
+                  </div>
+                  <h3 class="ex-name">${ex.name}</h3>
+                  <div class="ex-variant">${ex.variant}</div>
+                </div>
+              </div>
+              <div class="ex-progress-pill">0/${ex.setsCount}</div>
+            </div>
+
+            <div class="ex-metrics">
+              <div class="metric-pill">
+                <span class="m-label">Séries × Reps</span>
+                <span class="m-value">${ex.setsCount} × ${ex.reps.replace(' reps', '')}</span>
+              </div>
+              <div class="metric-pill">
+                <span class="m-label">Esforço</span>
+                <span class="m-value">${ex.rir}</span>
+              </div>
+              <div class="metric-pill">
+                <span class="m-label">Descanso</span>
+                <span class="m-value">${ex.restLabel}</span>
+              </div>
+            </div>
+
+            <button type="button" class="guide-btn" data-action="open-guide" data-ex="${ex.id}">
+              <span class="guide-btn-left">
+                <img src="${ex.thumb}" alt="Foto ${ex.name}" class="guide-thumb" loading="lazy">
+                <span>
+                  <div class="guide-btn-title">Ver exercício e máquina</div>
+                  <div class="guide-btn-sub">Fotos reais + vídeo de execução</div>
+                </span>
+              </span>
+              <span class="guide-btn-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </button>
+
+            <div class="sets-container">
+              ${setsHTML}
+            </div>
+
+            <div class="ex-tip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              <div><strong>Dica:</strong> ${ex.tip}</div>
+            </div>
+          `;
+
+          container.appendChild(card);
+        });
+
+        updateProgressUI();
+      }
+
+      /* Event Delegation on Exercise List */
+      document.getElementById('exerciseList').addEventListener('click', e => {
+        const guideTrigger = e.target.closest('[data-action="open-guide"]');
+        if (guideTrigger) {
+          openGuideModal(guideTrigger.dataset.ex);
+          return;
+        }
+
+        const setBtn = e.target.closest('[data-action="toggle-set"]');
+        if (setBtn) {
+          unlockAudio();
+          const exId = setBtn.dataset.ex;
+          const idx = Number(setBtn.dataset.idx);
+          const ex = EXERCISES.find(item => item.id === exId);
+          if (!ex) return;
+
+          const arr = ensureExerciseSets(ex);
+          const nextVal = !arr[idx];
+          arr[idx] = nextVal;
+
+          if (nextVal && !state.startedAt) {
+            state.startedAt = Date.now();
+          }
+
+          saveState();
+          haptic(nextVal ? 28 : 12);
+
+          setBtn.classList.toggle('done', nextVal);
+          setBtn.setAttribute('aria-pressed', String(nextVal));
+          const box = setBtn.querySelector('.check-box');
+          if (box) box.classList.toggle('checked', nextVal);
+          const tag = setBtn.querySelector('.set-status-tag');
+          if (tag) tag.textContent = nextVal ? 'Feita ✓' : 'Marcar';
+
+          updateProgressUI();
+
+          if (nextVal && state.autoTimer && !state.finishedAt) {
+            const doneCount = getExerciseDoneCount(ex);
+            let hintText = `Próxima: Série ${Math.min(doneCount + 1, ex.setsCount)} de ${ex.setsCount} (${ex.reps})`;
+            if (doneCount === ex.setsCount) {
+              const curIdx = EXERCISES.findIndex(item => item.id === exId);
+              const nextEx = EXERCISES[curIdx + 1];
+              if (nextEx) {
+                hintText = `Exercício concluído! Próximo: ${nextEx.order} • ${nextEx.name}`;
+              }
+            }
+            startRestTimer(ex.restSeconds, `${ex.order} • ${ex.name}`, hintText);
+          }
+        }
+      });
+
+      /* ============================================================
+         MODAL: REAL PHOTOS + ANIMATION + EMBEDDED YOUTUBE VIDEO
+         iOS-Safe Scroll Lock included
+         ============================================================ */
+      const guideModal = document.getElementById('guideModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalSub = document.getElementById('modalSub');
+      const modalBody = document.getElementById('modalBody');
+
+      let savedScrollY = 0;
+      let photoAnimInterval = null;
+      let currentModalState = { ex: null, setIdx: 0, frameIdx: 0, animating: true };
+
+      function lockBodyScroll() {
+        savedScrollY = window.scrollY || window.pageYOffset || 0;
+        document.body.style.position = 'fixed';
+        document.body.style.top = `-${savedScrollY}px`;
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+      }
+
+      function unlockBodyScroll() {
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        window.scrollTo(0, savedScrollY);
+      }
+
+      function stopPhotoAnim() {
+        clearInterval(photoAnimInterval);
+        photoAnimInterval = null;
+      }
+
+      function startPhotoAnim() {
+        stopPhotoAnim();
+        if (!currentModalState.animating) return;
+        photoAnimInterval = setInterval(() => {
+          currentModalState.frameIdx = currentModalState.frameIdx === 0 ? 1 : 0;
+          syncPhotoStage();
+        }, 1350);
+      }
+
+      function syncPhotoStage() {
+        if (!currentModalState.ex) return;
+        const pSet = currentModalState.ex.guide.photoSets[currentModalState.setIdx];
+        const stage = modalBody.querySelector('#photoStage');
+        if (!stage || !pSet) return;
+
+        const imgs = stage.querySelectorAll('img');
+        imgs.forEach((img, idx) => {
+          img.classList.toggle('active', idx === currentModalState.frameIdx);
+        });
+
+        const badge = stage.querySelector('#photoPhaseBadge');
+        if (badge) badge.textContent = pSet.frames[currentModalState.frameIdx].caption;
+
+        const btn0 = modalBody.querySelector('#photoBtn0');
+        const btn1 = modalBody.querySelector('#photoBtn1');
+        const btnAnim = modalBody.querySelector('#photoBtnAnim');
+        if (btn0) btn0.classList.toggle('active', !currentModalState.animating && currentModalState.frameIdx === 0);
+        if (btn1) btn1.classList.toggle('active', !currentModalState.animating && currentModalState.frameIdx === 1);
+        if (btnAnim) {
+          btnAnim.classList.toggle('active', currentModalState.animating);
+          btnAnim.textContent = currentModalState.animating ? '⏸ Animando' : '▶ Animar';
+        }
+      }
+
+      function renderPhotoSetInModal(setIdx) {
+        currentModalState.setIdx = setIdx;
+        currentModalState.frameIdx = 0;
+        const pSet = currentModalState.ex.guide.photoSets[setIdx];
+
+        const stage = modalBody.querySelector('#photoStage');
+        if (stage && pSet) {
+          stage.innerHTML = `
+            <img src="${pSet.frames[0].src}" alt="${pSet.frames[0].caption}" class="active">
+            <img src="${pSet.frames[1].src}" alt="${pSet.frames[1].caption}">
+            <span class="photo-phase-badge" id="photoPhaseBadge">${pSet.frames[0].caption}</span>
+          `;
+        }
+
+        modalBody.querySelectorAll('.variant-pill').forEach((pill, i) => {
+          pill.classList.toggle('active', i === setIdx);
+        });
+
+        syncPhotoStage();
+        if (currentModalState.animating) startPhotoAnim();
+      }
+
+      function openGuideModal(exId) {
+        const ex = EXERCISES.find(item => item.id === exId);
+        if (!ex) return;
+
+        currentModalState = { ex: ex, setIdx: 0, frameIdx: 0, animating: true };
+        const g = ex.guide;
+        const firstSet = g.photoSets[0];
+
+        modalTitle.textContent = `${ex.order} • ${ex.name}`;
+        modalSub.textContent = g.subtitle;
+
+        const variantPillsHTML = g.photoSets.length > 1
+          ? `<div class="variant-pills">${g.photoSets.map((ps, i) => `<button type="button" class="variant-pill ${i === 0 ? 'active' : ''}" data-pset="${i}">${ps.label}</button>`).join('')}</div>`
+          : '';
+
+        const ytEmbedUrl = `https://www.youtube-nocookie.com/embed/${g.youtubeId}?rel=0&modestbranding=1&playsinline=1`;
+        const ytWatchUrl = `https://www.youtube.com/watch?v=${g.youtubeId}`;
+
+        modalBody.innerHTML = `
+          <!-- 1. Real Machine & Movement Photos -->
+          <div class="media-block">
+            <div class="media-block-header">
+              <div class="media-block-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                Fotos reais da máquina
+              </div>
+              ${variantPillsHTML}
+            </div>
+            <div class="photo-stage" id="photoStage">
+              <img src="${firstSet.frames[0].src}" alt="${firstSet.frames[0].caption}" class="active">
+              <img src="${firstSet.frames[1].src}" alt="${firstSet.frames[1].caption}">
+              <span class="photo-phase-badge" id="photoPhaseBadge">${firstSet.frames[0].caption}</span>
+            </div>
+            <div class="photo-controls">
+              <button type="button" class="photo-ctrl-btn" id="photoBtn0">1. Início</button>
+              <button type="button" class="photo-ctrl-btn" id="photoBtn1">2. Execução</button>
+              <button type="button" class="photo-ctrl-btn active" id="photoBtnAnim">⏸ Animando</button>
+            </div>
+          </div>
+
+          <!-- 2. Embedded YouTube Execution Video -->
+          <div class="media-block">
+            <div class="media-block-header">
+              <div class="media-block-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                Vídeo da execução (Play aqui)
+              </div>
+            </div>
+            <div class="video-wrap">
+              <iframe
+                id="modalYoutubeFrame"
+                src="${ytEmbedUrl}"
+                title="${g.youtubeTitle}"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-footer">
+              <div class="video-credit"><strong>${g.youtubeTitle}</strong></div>
+              <a href="${ytWatchUrl}" target="_blank" rel="noopener noreferrer" class="yt-open-link">Abrir no YouTube ↗</a>
+            </div>
+          </div>
+
+          <!-- 3. Machine Recognition -->
+          <div class="info-box">
+            <div class="info-box-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>
+              Qual máquina procurar na academia
+            </div>
+            <p>${g.machineDesc}</p>
+            <div class="machine-aliases">
+              ${g.aliases.map(a => `<span class="alias-tag">${a}</span>`).join('')}
+            </div>
+          </div>
+
+          <!-- 4. Step by Step -->
+          <div class="info-box">
+            <div class="info-box-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Como executar (Passo a passo)
+            </div>
+            <ol class="steps-ol">
+              ${g.steps.map((step, i) => `<li><span class="num">${i + 1}</span><span>${step}</span></li>`).join('')}
+            </ol>
+          </div>
+
+          <!-- 5. Common Mistakes -->
+          <div class="warn-box">
+            <div class="info-box-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
+              Erros comuns para evitar
+            </div>
+            <ul>
+              ${g.warnings.map(w => `<li>${w}</li>`).join('')}
+            </ul>
+          </div>
+
+          <!-- 6. Alternatives -->
+          <div class="info-box">
+            <div class="info-box-title">Se a máquina estiver ocupada</div>
+            <p>${g.alternatives}</p>
+          </div>
+        `;
+
+        // Bind modal media controls
+        modalBody.querySelectorAll('.variant-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            renderPhotoSetInModal(Number(btn.dataset.pset));
+          });
+        });
+
+        modalBody.querySelector('#photoBtn0').addEventListener('click', () => {
+          currentModalState.animating = false;
+          currentModalState.frameIdx = 0;
+          stopPhotoAnim();
+          syncPhotoStage();
+        });
+
+        modalBody.querySelector('#photoBtn1').addEventListener('click', () => {
+          currentModalState.animating = false;
+          currentModalState.frameIdx = 1;
+          stopPhotoAnim();
+          syncPhotoStage();
+        });
+
+        modalBody.querySelector('#photoBtnAnim').addEventListener('click', () => {
+          currentModalState.animating = !currentModalState.animating;
+          if (currentModalState.animating) {
+            currentModalState.frameIdx = currentModalState.frameIdx === 0 ? 1 : 0;
+            startPhotoAnim();
+          } else {
+            stopPhotoAnim();
+          }
+          syncPhotoStage();
+        });
+
+        modalBody.scrollTop = 0;
+        lockBodyScroll();
+        guideModal.classList.add('open');
+        startPhotoAnim();
+      }
+
+      function closeGuideModal() {
+        stopPhotoAnim();
+        // Stop YouTube video audio immediately on close (crucial on iPhone/Android!)
+        const ytFrame = document.getElementById('modalYoutubeFrame');
+        if (ytFrame) ytFrame.src = 'about:blank';
+        guideModal.classList.remove('open');
+        unlockBodyScroll();
+      }
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeGuideModal);
+      guideModal.addEventListener('click', e => {
+        if (e.target === guideModal) closeGuideModal();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && guideModal.classList.contains('open')) closeGuideModal();
+      });
+
+      /* Auto-Timer Toggle */
+      function syncAutoTimerUI() {
+        const btn = document.getElementById('toggleAutoTimerBtn');
+        btn.classList.toggle('active', state.autoTimer);
+        btn.setAttribute('aria-pressed', String(state.autoTimer));
+      }
+
+      document.getElementById('toggleAutoTimerBtn').addEventListener('click', () => {
+        state.autoTimer = !state.autoTimer;
+        saveState();
+        syncAutoTimerUI();
+        showToast(state.autoTimer ? 'Auto-descanso ativado' : 'Auto-descanso desativado');
+      });
+
+      /* Reset Workout */
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        const ok = window.confirm('Deseja zerar todas as marcações e o tempo do treino de 23/12/2026?');
+        if (!ok) return;
+        const keepAuto = state.autoTimer;
+        state = getDefaultState();
+        state.autoTimer = keepAuto;
+        saveState();
+        closeRestDock();
+        syncAutoTimerUI();
+        renderWarmup();
+        renderExercises();
+        showToast('Treino reiniciado!');
+      });
+
+      /* Copy Summary for WhatsApp */
+      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+        const elapsed = state.startedAt ? formatMMSS(Math.floor(((state.finishedAt || Date.now()) - state.startedAt) / 1000)) : '00:00';
+        const lines = [
+          'TREINO DE PERNA CONCLUÍDO (23/12/2026)',
+          `6 exercícios • 20 séries válidas • Tempo: ${elapsed}`,
+          ''
+        ];
+        EXERCISES.forEach(ex => {
+          lines.push(`✅ ${ex.order}. ${ex.name} — ${ex.setsCount} × ${ex.reps}`);
+        });
+
+        const text = lines.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast('Resumo copiado para colar no WhatsApp!'))
+            .catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Resumo copiado!');
+        } catch (e) {
+          showToast('Não foi possível copiar automaticamente.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* Init */
+      syncAutoTimerUI();
+      renderWarmup();
+      renderExercises();
+      updateWorkoutClock();
+    })();
+  </script>
+</body>
+</html>
