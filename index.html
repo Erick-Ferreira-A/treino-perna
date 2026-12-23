@@ -218,12 +218,38 @@
       color: var(--text);
     }
 
-    .workout-clock {
+    .workout-clock-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(200, 255, 0, 0.35);
+      background: var(--accent-soft);
       color: var(--accent);
-      font-weight: 700;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .workout-clock-btn:active {
+      transform: scale(0.95);
+    }
+
+    .workout-clock-btn.running {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .workout-clock-btn.paused {
+      background: var(--amber-soft);
+      border-color: rgba(255, 176, 32, 0.45);
+      color: var(--amber);
     }
 
     .progress-track {
@@ -344,6 +370,168 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       margin-top: 3px;
+    }
+
+    /* Workout Stopwatch Player Strip */
+    .workout-player {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .workout-player.running {
+      border-color: rgba(200, 255, 0, 0.5);
+      box-shadow: 0 0 18px rgba(200, 255, 0, 0.08);
+    }
+
+    .workout-player.paused {
+      border-color: rgba(255, 176, 32, 0.45);
+    }
+
+    .player-left {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .player-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+    }
+
+    .player-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .workout-player.running .player-status {
+      color: var(--accent);
+    }
+
+    .workout-player.running .player-dot {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulseDot 1.3s ease-in-out infinite;
+    }
+
+    .workout-player.paused .player-status {
+      color: var(--amber);
+    }
+
+    .workout-player.paused .player-dot {
+      background: var(--amber);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .player-time-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .player-digits {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .workout-player.running .player-digits {
+      color: var(--accent);
+    }
+
+    .workout-player.paused .player-digits {
+      color: var(--amber);
+    }
+
+    .player-goal {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .player-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .player-main-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--accent-text);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px var(--accent-glow);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .player-main-btn:active {
+      transform: scale(0.96);
+    }
+
+    .player-main-btn.is-running {
+      background: rgba(255, 176, 32, 0.16);
+      border-color: rgba(255, 176, 32, 0.55);
+      color: var(--amber);
+      box-shadow: none;
+    }
+
+    .player-reset-btn {
+      width: 40px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .player-reset-btn:active {
+      transform: scale(0.94);
+    }
+
+    .player-reset-btn.hidden {
+      display: none;
     }
 
     /* Accordion Details Card */
@@ -1641,10 +1829,10 @@
       <div class="progress-wrap">
         <div class="progress-meta">
           <span>Progresso: <strong id="progressText">0 / 20 séries (0%)</strong></span>
-          <span class="workout-clock" title="Tempo total do treino">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <button type="button" class="workout-clock-btn" id="topClockBtn" title="Iniciar ou pausar tempo do treino" aria-label="Iniciar ou pausar cronômetro do treino">
+            <span id="topClockIcon" aria-hidden="true">▶</span>
             <span id="clockDisplay">00:00</span>
-          </span>
+          </button>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="progressFill"></div>
@@ -1677,7 +1865,30 @@
           </div>
           <div class="stat-box">
             <div class="stat-val">~60 min</div>
-            <div class="stat-lbl">Duração</div>
+            <div class="stat-lbl">Meta</div>
+          </div>
+        </div>
+
+        <!-- Manual Play / Pause Workout Stopwatch -->
+        <div class="workout-player" id="workoutPlayer">
+          <div class="player-left">
+            <span class="player-status">
+              <span class="player-dot" aria-hidden="true"></span>
+              <span id="playerStatusText">Pronto para iniciar</span>
+            </span>
+            <div class="player-time-row">
+              <span class="player-digits" id="playerDigits">00:00</span>
+              <span class="player-goal">/ 60:00</span>
+            </div>
+          </div>
+          <div class="player-actions">
+            <button type="button" class="player-main-btn" id="playerToggleBtn">
+              <span id="playerBtnIcon" aria-hidden="true">▶</span>
+              <span id="playerBtnLabel">Iniciar</span>
+            </button>
+            <button type="button" class="player-reset-btn hidden" id="playerResetBtn" title="Zerar apenas o tempo do treino" aria-label="Zerar apenas o tempo do treino">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
           </div>
         </div>
       </section>
@@ -1706,7 +1917,7 @@
           </div>
           <div class="rule-item">
             <span class="rule-dot">4</span>
-            <div><strong>Descanso Automático:</strong> Marcou a série no checkbox → o cronômetro abre na hora com o tempo exato do exercício e avisa quando acabar.</div>
+            <div><strong>Player do Treino + Auto-Descanso:</strong> Aperte <strong>▶ Iniciar</strong> quando começar o treino (e pause quando precisar). Ao marcar cada série, o cronômetro de descanso abre automaticamente com o tempo exato do exercício.</div>
           </div>
         </div>
       </details>
@@ -2094,13 +2305,21 @@
       ];
 
       /* State */
+      function getDefaultWorkoutTimer() {
+        return {
+          running: false,
+          accumulatedMs: 0,
+          resumedAt: null
+        };
+      }
+
       function getDefaultState() {
         return {
           autoTimer: true,
           warmup: [false, false],
           sets: {},
-          startedAt: null,
-          finishedAt: null
+          workoutTimer: getDefaultWorkoutTimer(),
+          completedAnnounced: false
         };
       }
 
@@ -2108,7 +2327,14 @@
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return getDefaultState();
-          return Object.assign(getDefaultState(), JSON.parse(raw));
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign(getDefaultState(), parsed);
+          if (!parsed.workoutTimer || typeof parsed.workoutTimer !== 'object') {
+            merged.workoutTimer = getDefaultWorkoutTimer();
+          } else {
+            merged.workoutTimer = Object.assign(getDefaultWorkoutTimer(), parsed.workoutTimer);
+          }
+          return merged;
         } catch (e) {
           return getDefaultState();
         }
@@ -2184,23 +2410,136 @@
 
       function formatMMSS(totalSec) {
         const s = Math.max(0, Math.floor(totalSec));
-        const m = Math.floor(s / 60);
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
         const r = s % 60;
+        if (h > 0) {
+          return `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+        }
         return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
       }
 
-      /* Workout Elapsed Clock */
-      function updateWorkoutClock() {
-        const display = document.getElementById('clockDisplay');
-        if (!state.startedAt) {
-          display.textContent = '00:00';
-          return;
+      /* Manual Play / Pause Workout Stopwatch (NEVER auto-starts on page open!) */
+      function getWorkoutElapsedSec() {
+        const wt = state.workoutTimer || getDefaultWorkoutTimer();
+        let ms = wt.accumulatedMs || 0;
+        if (wt.running && wt.resumedAt) {
+          ms += Math.max(0, Date.now() - wt.resumedAt);
         }
-        const end = state.finishedAt || Date.now();
-        const elapsed = Math.max(0, Math.floor((end - state.startedAt) / 1000));
-        display.textContent = formatMMSS(elapsed);
+        return Math.floor(ms / 1000);
       }
-      setInterval(updateWorkoutClock, 1000);
+
+      function startWorkoutTimer() {
+        unlockAudio();
+        const wt = state.workoutTimer;
+        if (wt.running) return;
+        wt.running = true;
+        wt.resumedAt = Date.now();
+        saveState();
+        haptic(22);
+        updateWorkoutClock();
+        showToast(wt.accumulatedMs > 0 ? 'Cronômetro retomado!' : 'Treino iniciado! Bom treino!');
+      }
+
+      function pauseWorkoutTimer(silent) {
+        const wt = state.workoutTimer;
+        if (!wt.running) return;
+        if (wt.resumedAt) {
+          wt.accumulatedMs = (wt.accumulatedMs || 0) + Math.max(0, Date.now() - wt.resumedAt);
+        }
+        wt.running = false;
+        wt.resumedAt = null;
+        saveState();
+        if (!silent) {
+          haptic(15);
+          showToast('Cronômetro pausado');
+        }
+        updateWorkoutClock();
+      }
+
+      function toggleWorkoutTimer() {
+        if (state.workoutTimer.running) {
+          pauseWorkoutTimer(false);
+        } else {
+          startWorkoutTimer();
+        }
+      }
+
+      function resetWorkoutTimerOnly() {
+        const elapsed = getWorkoutElapsedSec();
+        if (elapsed === 0 && !state.workoutTimer.running) return;
+        const ok = window.confirm('Zerar apenas o tempo do cronômetro do treino (mantendo seus checkboxes)?');
+        if (!ok) return;
+        state.workoutTimer = getDefaultWorkoutTimer();
+        saveState();
+        updateWorkoutClock();
+        showToast('Tempo do treino zerado');
+      }
+
+      function updateWorkoutClock() {
+        const wt = state.workoutTimer || getDefaultWorkoutTimer();
+        const elapsed = getWorkoutElapsedSec();
+        const formatted = formatMMSS(elapsed);
+        const isRunning = Boolean(wt.running);
+        const isPaused = !isRunning && elapsed > 0;
+
+        // Sticky top bar mini player pill
+        const clockDisplay = document.getElementById('clockDisplay');
+        const topClockBtn = document.getElementById('topClockBtn');
+        const topClockIcon = document.getElementById('topClockIcon');
+        if (clockDisplay) clockDisplay.textContent = formatted;
+        if (topClockIcon) topClockIcon.textContent = isRunning ? '⏸' : '▶';
+        if (topClockBtn) {
+          topClockBtn.classList.toggle('running', isRunning);
+          topClockBtn.classList.toggle('paused', isPaused);
+          topClockBtn.setAttribute('aria-label', isRunning ? 'Pausar cronômetro do treino' : 'Iniciar cronômetro do treino');
+        }
+
+        // Main overview player card
+        const player = document.getElementById('workoutPlayer');
+        const playerDigits = document.getElementById('playerDigits');
+        const playerStatusText = document.getElementById('playerStatusText');
+        const playerToggleBtn = document.getElementById('playerToggleBtn');
+        const playerBtnIcon = document.getElementById('playerBtnIcon');
+        const playerBtnLabel = document.getElementById('playerBtnLabel');
+        const playerResetBtn = document.getElementById('playerResetBtn');
+
+        if (playerDigits) playerDigits.textContent = formatted;
+        if (player) {
+          player.classList.toggle('running', isRunning);
+          player.classList.toggle('paused', isPaused);
+        }
+        if (playerStatusText) {
+          if (isRunning) playerStatusText.textContent = 'Treino em andamento';
+          else if (isPaused) playerStatusText.textContent = 'Treino pausado';
+          else playerStatusText.textContent = 'Pronto para iniciar';
+        }
+        if (playerToggleBtn) {
+          playerToggleBtn.classList.toggle('is-running', isRunning);
+        }
+        if (playerBtnIcon) playerBtnIcon.textContent = isRunning ? '⏸' : '▶';
+        if (playerBtnLabel) {
+          if (isRunning) playerBtnLabel.textContent = 'Pausar';
+          else if (isPaused) playerBtnLabel.textContent = 'Retomar';
+          else playerBtnLabel.textContent = 'Iniciar';
+        }
+        if (playerResetBtn) {
+          playerResetBtn.classList.toggle('hidden', !isRunning && elapsed === 0);
+        }
+
+        const finishTime = document.getElementById('finishTime');
+        if (finishTime) finishTime.textContent = formatted;
+      }
+
+      document.getElementById('topClockBtn').addEventListener('click', toggleWorkoutTimer);
+      document.getElementById('playerToggleBtn').addEventListener('click', toggleWorkoutTimer);
+      document.getElementById('playerResetBtn').addEventListener('click', resetWorkoutTimerOnly);
+
+      setInterval(() => {
+        if (state.workoutTimer && state.workoutTimer.running) {
+          updateWorkoutClock();
+        }
+      }, 500);
 
       /* Rest Timer Engine (Drift-Proof using Date.now() — works reliably even if iPhone/Android locks!) */
       const restTimer = {
@@ -2316,7 +2655,10 @@
       }
 
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && restTimer.running) tickRest();
+        if (!document.hidden) {
+          if (restTimer.running) tickRest();
+          if (state.workoutTimer && state.workoutTimer.running) updateWorkoutClock();
+        }
       });
 
       document.getElementById('restMinusBtn').addEventListener('click', () => adjustRest(-15));
@@ -2405,19 +2747,21 @@
         const finishCard = document.getElementById('finishCard');
         const allDone = totalSets > 0 && doneSets === totalSets;
         if (allDone) {
-          if (!state.finishedAt) {
-            state.finishedAt = Date.now();
+          if (!state.completedAnnounced) {
+            state.completedAnnounced = true;
+            if (state.workoutTimer && state.workoutTimer.running) {
+              pauseWorkoutTimer(true);
+            }
             saveState();
             closeRestDock();
             haptic([100, 50, 100, 50, 220]);
             showToast('Treino de perna concluído!');
           }
           finishCard.classList.add('visible');
-          const elapsed = state.startedAt ? Math.floor((state.finishedAt - state.startedAt) / 1000) : 0;
-          document.getElementById('finishTime').textContent = formatMMSS(elapsed);
+          document.getElementById('finishTime').textContent = formatMMSS(getWorkoutElapsedSec());
         } else {
-          if (state.finishedAt) {
-            state.finishedAt = null;
+          if (state.completedAnnounced) {
+            state.completedAnnounced = false;
             saveState();
           }
           finishCard.classList.remove('visible');
@@ -2458,11 +2802,9 @@
           const toggle = () => {
             unlockAudio();
             haptic(20);
-            if (!state.startedAt) state.startedAt = Date.now();
             state.warmup[idx] = !state.warmup[idx];
             saveState();
             renderWarmup();
-            updateWorkoutClock();
           };
 
           row.addEventListener('click', toggle);
@@ -2587,10 +2929,6 @@
           const nextVal = !arr[idx];
           arr[idx] = nextVal;
 
-          if (nextVal && !state.startedAt) {
-            state.startedAt = Date.now();
-          }
-
           saveState();
           haptic(nextVal ? 28 : 12);
 
@@ -2603,7 +2941,7 @@
 
           updateProgressUI();
 
-          if (nextVal && state.autoTimer && !state.finishedAt) {
+          if (nextVal && state.autoTimer && !state.completedAnnounced) {
             const doneCount = getExerciseDoneCount(ex);
             let hintText = `Próxima: Série ${Math.min(doneCount + 1, ex.setsCount)} de ${ex.setsCount} (${ex.reps})`;
             if (doneCount === ex.setsCount) {
@@ -2902,7 +3240,7 @@
 
       /* Copy Summary for WhatsApp */
       document.getElementById('copySummaryBtn').addEventListener('click', () => {
-        const elapsed = state.startedAt ? formatMMSS(Math.floor(((state.finishedAt || Date.now()) - state.startedAt) / 1000)) : '00:00';
+        const elapsed = formatMMSS(getWorkoutElapsedSec());
         const lines = [
           'TREINO DE PERNA CONCLUÍDO (23/12/2026)',
           `6 exercícios • 20 séries válidas • Tempo: ${elapsed}`,
