@@ -321,6 +321,8 @@
       padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .auto-rest-chip.active {
@@ -1809,7 +1811,6 @@
           <div class="brand-text">
             <div class="brand-kicker">
               <span class="date-pill">23/12/2026</span>
-              <span>Hipertrofia</span>
             </div>
             <h1 class="brand-title">Treino de Perna</h1>
           </div>
@@ -1847,7 +1848,7 @@
       <!-- Clean Fixed Workout Overview -->
       <section class="overview-card" aria-label="Resumo do treino">
         <div class="overview-top">
-          <span class="overview-badge">Padrão Intermediário • Hipertrofia</span>
+          <span class="overview-badge">Intermediário • Hipertrofia</span>
           <button type="button" class="auto-rest-chip active" id="toggleAutoTimerBtn" aria-pressed="true">
             <span class="chip-dot" aria-hidden="true"></span>
             <span>Auto-descanso</span>
@@ -1878,7 +1879,6 @@
             </span>
             <div class="player-time-row">
               <span class="player-digits" id="playerDigits">00:00</span>
-              <span class="player-goal">/ 60:00</span>
             </div>
           </div>
           <div class="player-actions">
